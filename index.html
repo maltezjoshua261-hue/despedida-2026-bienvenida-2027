@@ -43,10 +43,10 @@ button:focus-visible{outline:2px solid white;outline-offset:5px}
 @media(max-width:600px){main{padding:7vh 6vw}.yearmark{font-size:.62rem;letter-spacing:.32em}.topline{max-width:90%;margin:auto;line-height:1.6}.date{font-size:.58rem}#sceneNo{top:7vh;font-size:.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-</style>
+.photo-credit{position:fixed;z-index:6;left:4vw;top:1.2vh;color:#ffffffb8;font:10px Arial,sans-serif;letter-spacing:.04em;text-decoration:none;text-shadow:0 1px 5px #000;pointer-events:auto}.photo-credit:hover{color:#fff}@media(max-width:600px){.photo-credit{font-size:8px;top:1vh;left:3vw}}</style>
 </head>
 <body>
-<div class="backdrop" id="backdrop"></div><div class="veil"></div><div class="grain"></div><canvas class="fireworks" id="fireworks"></canvas>
+<div class="backdrop" id="backdrop"></div><a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Macizo_de_Pe%C3%B1as_Blancas.JPG" target="_blank" rel="noopener">Fotografía: Bandiniart · Wikimedia Commons · CC BY-SA 3.0</a><div class="veil"></div><div class="grain"></div><canvas class="fireworks" id="fireworks"></canvas>
 <button class="sound" id="soundBtn" type="button">♫ Activar sonido</button><audio id="musicAudio" preload="auto" loop playsinline></audio>
 <main id="main">
 <div class="topline">Una noche · Un recuerdo · Un nuevo comienzo</div>
@@ -69,7 +69,7 @@ const start=Date.parse('2027-01-01T05:00:00Z'); // 31 dic 2026, 23:00 Nicaragua
 const five=Date.parse('2027-01-01T05:55:00Z');
 const midnight=Date.parse('2027-01-01T06:00:00Z');
 const photos=[
-'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85',
+'https://upload.wikimedia.org/wikipedia/commons/4/48/Macizo_de_Pe%C3%B1as_Blancas.JPG',
 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=85',
 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85',
 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=85',
