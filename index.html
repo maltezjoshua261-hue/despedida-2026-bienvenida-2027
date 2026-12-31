@@ -14,6 +14,35 @@ button{border:1px solid #f4d58a99;background:linear-gradient(135deg,#f4d58a,#b98
 .clock{font:300 clamp(5rem,18vw,15rem)/.9 Arial,sans-serif;letter-spacing:-.075em;color:#fff8e9;text-shadow:0 0 28px #f1c97988,0 0 100px #edb64d66;animation:pulse 2s infinite}.clock small{font-size:.3em;letter-spacing:0;color:var(--gold)}.clocklabel{font:600 .75rem Arial,sans-serif;letter-spacing:.45em;color:var(--gold);margin:2.5vh 0 1.5vh}.countnote{font: .95rem Arial,sans-serif;letter-spacing:.18em;color:#fff}.date{position:absolute;bottom:7vh;font: .72rem Arial,sans-serif;letter-spacing:.25em;color:#e8d9bd;text-transform:uppercase}
 .corner{position:absolute;bottom:3vh;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:center;font: .62rem Arial,sans-serif;letter-spacing:.18em;color:#ffffffa8;text-transform:uppercase}.sound{position:absolute;top:4vh;right:4vw;background:#080b1680;border:1px solid #ffffff50;color:white;padding:10px 14px;font-size:.62rem}.hidden{display:none!important}.welcome .headline{font-size:clamp(3rem,10vw,9rem);animation:pulse 2s infinite}.welcome .headline em{display:block}.fireworks{position:fixed;inset:0;z-index:1;pointer-events:none}
 @media(max-width:600px){.topline{top:3vh;font-size:.55rem;letter-spacing:.18em}.corner{font-size:.5rem;bottom:2vh}.sound{top:2vh;right:3vw}.date{bottom:8vh}.secondary{margin:10px 0 0}}
+
+/* Acabado cinematográfico */
+main{max-width:1500px;margin:auto}
+.backdrop{filter:saturate(1.12) contrast(1.06)}
+.veil{background:linear-gradient(180deg,rgba(3,5,13,.20),rgba(3,5,13,.28) 30%,rgba(3,5,13,.82)),radial-gradient(ellipse at center,transparent 5%,rgba(0,0,0,.48) 100%)}
+.topline{padding:13px 20px;top:3.5vh;letter-spacing:.3em;text-shadow:0 2px 12px #000}
+.yearmark{padding:10px 17px;border:1px solid #f4d58a55;border-radius:30px;background:rgba(10,12,20,.28);backdrop-filter:blur(12px)}
+.headline{letter-spacing:-.035em;text-shadow:0 8px 35px #000,0 0 65px #e5bd7130}
+.headline em{background:linear-gradient(110deg,#fff4d5,#e9bd67 38%,#fff0c8 65%,#b77a2d);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 15px #e6b65b44)}
+.goldline{width:130px;height:2px;box-shadow:0 0 18px #f4d58a88}
+.sub{max-width:780px;text-shadow:0 2px 18px #000}
+button{border-radius:40px;padding:17px 30px;box-shadow:0 8px 35px #d5a44b25;backdrop-filter:blur(10px)}
+button:focus-visible{outline:2px solid white;outline-offset:5px}
+.secondary{background:rgba(10,12,20,.4);backdrop-filter:blur(12px)}
+.date{padding:10px 18px;border:1px solid #ffffff24;border-radius:30px;background:#080b1644;backdrop-filter:blur(10px)}
+#progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ffffff20;overflow:hidden}
+#progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b77a2d,#fff0c8,#e5b65b);box-shadow:0 0 16px #f4d58a;transition:width .6s ease}
+#sceneNo{position:absolute;top:5.3vh;left:4vw;font:600 .62rem Arial,sans-serif;letter-spacing:.2em;color:#f3dfb5;opacity:.75}
+#replayBtn{margin-top:12px;background:rgba(255,255,255,.08);color:#fff;border-color:#f4d58a88}
+#replayBtn:hover{background:rgba(244,213,138,.18)}
+#fireworks{filter:drop-shadow(0 0 5px #f6d58c)}
+@keyframes cinematicIn{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.scene-enter{animation:cinematicIn 1.1s cubic-bezier(.2,.7,.2,1) both}
+.welcome .headline{line-height:.9;letter-spacing:-.06em}
+.welcome .headline em{font-size:1.5em;letter-spacing:-.07em;margin-top:.08em}
+.welcome .sub{max-width:800px}
+@media(max-width:600px){main{padding:7vh 6vw}.yearmark{font-size:.62rem;letter-spacing:.32em}.topline{max-width:90%;margin:auto;line-height:1.6}.date{font-size:.58rem}#sceneNo{top:7vh;font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -21,12 +50,15 @@ button{border:1px solid #f4d58a99;background:linear-gradient(135deg,#f4d58a,#b98
 <button class="sound" id="soundBtn" type="button">♫ Activar sonido</button>
 <main id="main">
 <div class="topline">Una noche · Un recuerdo · Un nuevo comienzo</div>
+<div id="sceneNo">EDICIÓN ESPECIAL · 2026 / 2027</div>
 <div class="yearmark">Nicaragua · Hora oficial UTC−6</div>
 <div class="eyebrow" id="eyebrow">Una noche para recordar</div>
 <h1 class="headline" id="headline">Cada instante<br><em>dejó una huella.</em></h1>
 <div class="goldline"></div>
+<div id="progress"><span id="progressFill"></span></div>
 <p class="sub" id="sub">Acompáñanos a recorrer los momentos, paisajes y emociones que hicieron único este 2026.</p>
-<div id="actions"><button id="startBtn" type="button">Comenzar experiencia</button></div>
+<div id="actions"><button id="startBtn" type="button">✦ Comenzar experiencia</button></div>
+<button id="replayBtn" class="hidden" type="button">↻ Volver a vivir la celebración</button>
 <div class="date" id="date">31 de diciembre de 2026 · 11:00 p. m.</div>
 <div class="corner"><span>Despedida 2026</span><span>Bienvenido 2027</span></div>
 </main>
@@ -60,8 +92,8 @@ let started=false,sound=false,ctx=null,slide=0,lastSlide=0,mode='',raf=null,five
 const $=id=>document.getElementById(id),back=$('backdrop'),main=$('main');
 function localParts(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(ms)).reduce((a,p)=>(a[p.type]=p.value,a),{})}
 function fmt(ms){return new Intl.DateTimeFormat('es-NI',{timeZone:TZ,dateStyle:'full',timeStyle:'medium'}).format(new Date(ms))}
-function setScene(i){slide=i%photos.length;back.style.backgroundImage='url("'+photos[slide]+'")';}
-function text(ey,head,sub){$('eyebrow').textContent=ey;$('headline').innerHTML=head;$('sub').textContent=sub}
+function setScene(i){slide=i%photos.length;const img=new Image();img.onload=()=>{back.style.backgroundImage='url("'+photos[slide]+'")';main.classList.remove('scene-enter');void main.offsetWidth;main.classList.add('scene-enter');};img.src=photos[slide];$('sceneNo').textContent='RECUERDO '+String(slide+1).padStart(2,'0')+' / 08';$('progressFill').style.width=((slide+1)/photos.length*100)+'%';}
+function text(ey,head,sub){$('eyebrow').textContent=ey;$('headline').innerHTML=head;$('sub').textContent=sub;main.classList.remove('scene-enter');void main.offsetWidth;main.classList.add('scene-enter')}
 function begin(){started=true;$('actions').classList.add('hidden');document.documentElement.requestFullscreen?.().catch(()=>{});if(sound)startAudio();tick()}
 $('startBtn').addEventListener('click',begin);
 $('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundBtn').textContent=sound?'♫ Sonido activado':'♫ Activar sonido';if(sound){startAudio();chime(660,.12)}else if(ctx){ctx.close();ctx=null}});
@@ -75,11 +107,12 @@ else if(now>=start){if(mode!=='memories'){mode='memories';text('Un viaje por nue
 else if(mode!=='waiting'){mode='waiting';text('La cuenta regresiva comienza a las 11:00 p. m.','La noche más <em>esperada.</em>','Vuelve a esta página antes de las once de la noche del 31 de diciembre. La experiencia seguirá la hora oficial de Nicaragua.');}
 raf=setTimeout(tick,200);
 }
-function welcome(){mode='welcome';main.classList.add('welcome');back.style.backgroundImage='linear-gradient(120deg,#120c20,#392014,#080b16)';$('eyebrow').textContent='Nicaragua · 1 de enero de 2027';$('headline').innerHTML='¡Feliz Año Nuevo!<em>2027</em>';$('sub').textContent='Que este nuevo año llegue cargado de esperanza, salud, amor, prosperidad y nuevas victorias. ¡Bienvenido, 2027!';$('date').textContent='01 de enero de 2027 · 12:00 a. m.';$('actions').classList.add('hidden');launchFireworks();chime(880,.9);setTimeout(()=>chime(1100,1),350);setTimeout(()=>chime(1320,1.2),750);}
+function welcome(){mode='welcome';main.classList.add('welcome');$('replayBtn').classList.remove('hidden');$('sceneNo').textContent='UN NUEVO COMIENZO · 2027';$('progressFill').style.width='100%';back.style.backgroundImage='linear-gradient(120deg,#120c20,#392014,#080b16)';$('eyebrow').textContent='Nicaragua · 1 de enero de 2027';$('headline').innerHTML='¡Feliz Año Nuevo!<em>2027</em>';$('sub').textContent='Que este nuevo año llegue cargado de esperanza, salud, amor, prosperidad y nuevas victorias. ¡Bienvenido, 2027!';$('date').textContent='01 de enero de 2027 · 12:00 a. m.';$('actions').classList.add('hidden');launchFireworks();burst();burst();burst();chime(880,.9);setTimeout(()=>chime(1100,1),350);setTimeout(()=>chime(1320,1.2),750);}
 const canvas=$('fireworks'),g=canvas.getContext('2d');let W,H,particles=[];
 function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
 function burst(){const x=Math.random()*innerWidth,y=Math.random()*innerHeight*.55+innerHeight*.08,n=65+Math.random()*45,hue=35+Math.random()*35;for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:65+Math.random()*40,hue})}}
 let fw=false;function launchFireworks(){if(fw)return;fw=true;let count=0;const loop=()=>{g.clearRect(0,0,innerWidth,innerHeight);if(count++%28===0)burst();particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;g.beginPath();g.fillStyle='hsla('+p.hue+',95%,70%,'+(p.life/100)+')';g.arc(p.x,p.y,2,0,Math.PI*2);g.fill()}requestAnimationFrame(loop)};loop()}
+$('replayBtn').addEventListener('click',()=>{if(sound){startAudio();chime(880,.8);setTimeout(()=>chime(1100,.9),260);setTimeout(()=>chime(1320,1),520)}for(let i=0;i<7;i++)setTimeout(burst,i*260);main.classList.remove('scene-enter');void main.offsetWidth;main.classList.add('scene-enter')});
 const now=Date.now();if(now>=midnight){started=true;welcome()}else{const p=localParts(now);if(p.year==='2026'&&p.month==='12'&&p.day==='31'&&Number(p.hour)>=23){started=true;tick()}else{setScene(0);}}
 })();
 </script>
